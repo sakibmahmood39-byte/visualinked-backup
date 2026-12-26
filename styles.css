@@ -1,0 +1,1071 @@
+/* ==================================================================
+   Visual Inked LLC — website
+
+   The look is the Visual Ink look, nothing new: ink black on paper white,
+   one blue accent, Geist. Every value below is copied from the Visual Ink
+   Printing store (printing-store/src/app/globals.css and its Button and
+   Badge components). If that look changes there, change it here too.
+   ================================================================== */
+
+@font-face {
+  font-family: "Geist";
+  src: url("assets/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --paper: #ffffff; /* page + cards */
+  --paper-2: #f5f5f7; /* sunken wells behind icons and photos */
+  --fill: #ebebef; /* quiet tags, secondary buttons */
+  --fill-hover: #e1e1e6;
+  --text: #0a0a0a; /* ink black */
+  --text-muted: #545458; /* secondary copy */
+  --text-faint: #6a6a6f; /* small arrows, fine print */
+  --line: rgba(0, 0, 0, 0.1); /* hairlines, card borders */
+  --line-strong: rgba(0, 0, 0, 0.2); /* hover borders */
+
+  --accent: #0071e3; /* the one accent */
+  --accent-fill: #0071e3;
+  --accent-fill-hover: #0068d1;
+  --accent-text: #0060c0; /* the store's shade of the accent for text links */
+  --on-accent: #ffffff;
+
+  --radius-sm: 10px; /* small tiles */
+  --radius: 14px; /* cards */
+  --radius-lg: 22px; /* photos, hero panels */
+  --gutter: 1rem; /* 16px on phones, 24px from 640px */
+  --section-y-tight: clamp(2.5rem, 1.75rem + 2.5vw, 4rem);
+  --container-measure: 42rem;
+
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.04);
+
+  --dur-tap: 80ms;
+  --dur-hover: 150ms;
+  --ease-out: cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font-family: "Geist", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Text styles (same names and values as the store) ---- */
+
+.t-h1 {
+  font-size: clamp(2rem, 0.75rem + 4.4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.t-h2 {
+  font-size: clamp(1.5rem, 0.5rem + 3vw, 2.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.t-title {
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.t-lead {
+  font-size: clamp(1.0625rem, 0.8rem + 0.8vw, 1.3125rem);
+  line-height: 1.45;
+  letter-spacing: -0.008em;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.t-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.t-callout {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  letter-spacing: -0.003em;
+}
+
+.t-small {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  letter-spacing: 0.006em;
+}
+
+.t-eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* ---- Page frame ---- */
+
+.page {
+  width: 100%;
+  max-width: calc(var(--container-measure) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: var(--section-y-tight) var(--gutter);
+}
+
+.page-inner {
+  padding-top: 1rem;
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+.section > .t-eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+/* Small bar on the inside pages: the V and the company name, back to the start */
+.topbar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.topbar-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.topbar-home img {
+  width: auto;
+  height: 1.875rem;
+}
+
+.topbar-home:hover {
+  color: var(--accent-text);
+}
+
+/* ---- Home: masthead ---- */
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* The V file carries its own clear space, so the mark itself reads ~80px tall */
+.masthead-logo {
+  width: auto;
+  height: 6rem;
+  margin-bottom: 0.75rem;
+}
+
+/* ---- Founders: two photo cards ---- */
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.person {
+  display: block;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-tap) var(--ease-out), border-color var(--dur-hover) ease-out;
+}
+
+.person:hover {
+  border-color: var(--line-strong);
+}
+
+.person:active {
+  transform: scale(0.985);
+}
+
+.person-photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--paper-2);
+}
+
+.person-text {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem 0.875rem;
+}
+
+.person-text svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+  color: var(--text-faint);
+}
+
+/* Phones: the whole card is the button, so the little arrow makes way and the names sit on two lines */
+@media (max-width: 479px) {
+  .person-text {
+    padding: 0.625rem 0.75rem 0.75rem;
+  }
+
+  .person-text .t-title {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  .person-text .t-callout {
+    font-size: 0.875rem;
+  }
+
+  .person-text svg {
+    display: none;
+  }
+}
+
+/* ---- Brand cards (home) and brand rows ---- */
+
+.brands {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.brand {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: 0.875rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Every logo is fitted inside the same box, so the five read as one set */
+.brand-logo {
+  --logo-w: 3rem;
+  --logo-h: 2.5rem;
+  display: grid;
+  place-items: center;
+  width: var(--logo-w);
+  height: var(--logo-h);
+}
+
+.brand-logo img {
+  width: var(--logo-w);
+  height: var(--logo-h);
+  object-fit: contain;
+}
+
+/* The Arabic wordmark is tall for its width: same trim the card used */
+.brand-logo-ayah img {
+  height: calc(var(--logo-h) * 0.84);
+}
+
+.brand-text .t-callout {
+  color: var(--text-muted);
+}
+
+/* A tap anywhere on a brand card opens its About page; the buttons sit above that tap area */
+.brand {
+  position: relative;
+}
+
+.brand-link {
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.brand-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.brand-link:focus-visible {
+  outline: none;
+}
+
+.brand-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.brand-actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* Phones: the buttons get their own row, easy to tap */
+.brand-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-actions .button-primary {
+  flex: 1;
+}
+
+.brand-actions .badge {
+  margin-left: auto;
+}
+
+@media (min-width: 640px) {
+  .brand {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    column-gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .brand-logo {
+    --logo-w: 3.5rem;
+    --logo-h: 2.875rem;
+  }
+
+  .brand-actions {
+    grid-column: auto;
+  }
+
+  .brand-actions .button-primary {
+    flex: none;
+  }
+}
+
+/* ---- Buttons (store: primary and secondary, medium) ---- */
+
+.button {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-tap) var(--ease-out), background-color var(--dur-tap) ease-out,
+    box-shadow var(--dur-hover) ease-out;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.button-primary {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-xs);
+}
+
+.button-primary:hover {
+  background: var(--accent-fill-hover);
+}
+
+.button-secondary {
+  background: var(--fill);
+  color: var(--text);
+}
+
+.button-secondary:hover {
+  background: var(--fill-hover);
+}
+
+/* ---- Badge (store: neutral, small) ---- */
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 22px;
+  padding-inline: 0.5rem;
+  border-radius: 9999px;
+  background: var(--fill);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---- Person page and business page: the top block ---- */
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.profile-photo {
+  width: 9.5rem;
+  height: 9.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  background: var(--paper-2);
+}
+
+.profile-logo {
+  width: 5rem;
+  height: 4rem;
+  margin-bottom: 1rem;
+  object-fit: contain;
+}
+
+.profile-role {
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+
+.profile-bio {
+  max-width: 34rem;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+}
+
+.profile .badge {
+  margin-top: 0.875rem;
+}
+
+/* Round icon buttons for the social networks */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.875rem;
+}
+
+.social {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-tap) var(--ease-out), background-color var(--dur-hover) ease-out;
+}
+
+.social:hover {
+  background: var(--fill);
+}
+
+.social:active {
+  transform: scale(0.97);
+}
+
+.social svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+/* ---- Link rows: the tidy version of a link-in-bio list ---- */
+
+.links {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.link-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.75rem;
+  padding: 0.625rem 0.875rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform var(--dur-tap) var(--ease-out), border-color var(--dur-hover) ease-out;
+}
+
+a.link-row:hover {
+  border-color: var(--line-strong);
+}
+
+a.link-row:active {
+  transform: scale(0.985);
+}
+
+.link-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--paper-2);
+}
+
+.link-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.link-icon img {
+  width: 1.625rem;
+  height: 1.625rem;
+  object-fit: contain;
+}
+
+/* A founder's small photo in a row */
+.link-photo {
+  overflow: hidden;
+}
+
+.link-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link-logo-ayah img {
+  height: 1.375rem;
+}
+
+.link-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.link-title {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.003em;
+}
+
+.link-sub {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  letter-spacing: 0.006em;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.link-end {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-faint);
+}
+
+.link-end svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ---- Business page ---- */
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-top: 1.75rem;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  background: var(--paper-2);
+}
+
+.prose p + p {
+  margin-top: 0.75rem;
+}
+
+.checks {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.checks svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.2rem;
+  color: var(--accent);
+}
+
+@media (min-width: 640px) {
+  .checks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+}
+
+/* ---- Contact (store footer: ink text, finger-size tap height, blue on hover) ---- */
+
+.contact {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.contact-lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+.contact-lines a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+  transition: color var(--dur-hover) ease-out;
+}
+
+.contact-lines a:hover {
+  color: var(--accent-text);
+}
+
+/* The legal name, in small print under the contact details */
+.contact-legal {
+  margin-top: 0.75rem;
+}
+
+.contact-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.contact-home img {
+  width: auto;
+  height: 1.875rem;
+}
+
+.contact-home:hover {
+  color: var(--accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .person,
+  .link-row,
+  .social {
+    transition: none;
+  }
+
+  .button:active,
+  .person:active,
+  a.link-row:active,
+  .social:active {
+    transform: none;
+  }
+}
+
+/* ==================================================================
+   The business card you can turn over (the /card/ pages)
+   Same card as the printed one: black front with the V, white back.
+   Every size inside the card is a share of the card's own width (cqw),
+   so it stays in proportion on any screen. Movement is in card.js.
+   ================================================================== */
+
+.card3d {
+  width: min(100%, 31rem);
+  margin-inline: auto;
+  perspective: 75rem;
+  container-type: inline-size;
+}
+
+.card3d-stage {
+  display: block;
+  cursor: pointer;
+  border-radius: 1.4cqw;
+  touch-action: pan-y; /* the page still scrolls up and down; sideways turns the card */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card3d-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+/* A slow, small sway so it reads as an object, until someone touches it */
+.card3d-float {
+  transform-style: preserve-3d;
+  animation: card3d-sway 7s ease-in-out infinite;
+}
+
+.card3d-stage.is-active .card3d-float,
+.card3d-stage.is-touched .card3d-float {
+  animation: none;
+}
+
+@keyframes card3d-sway {
+  0%,
+  100% {
+    transform: rotateY(-7deg) rotateX(2deg);
+  }
+  50% {
+    transform: rotateY(7deg) rotateX(-2deg);
+  }
+}
+
+.card3d-card {
+  position: relative;
+  aspect-ratio: 7 / 4; /* 3.5 x 2 inches, like the printed card */
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.card3d-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1.4cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 0.3cqw 0.8cqw rgba(0, 0, 0, 0.18), 0 3cqw 7cqw rgba(0, 0, 0, 0.2);
+}
+
+/* Front: solid black, the V in raised gloss */
+.card3d-front {
+  background: #0a0a0a;
+}
+
+.card3d-v {
+  position: absolute;
+  top: 50%;
+  left: 50.8%;
+  width: 35.4%;
+  aspect-ratio: 1240 / 1300;
+  transform: translate(-50%, -50.6%);
+  background: linear-gradient(110deg, #1b1b1b 0%, #2c2c2c 30%, #8f8f8f 48%, #d0d0d0 50%, #8f8f8f 52%, #2c2c2c 70%, #1b1b1b 100%);
+  background-size: 320% 100%;
+  background-position: var(--shine, 50%) 0;
+  -webkit-mask: url("assets/logos/visual-inked-v.svg") center / contain no-repeat;
+  mask: url("assets/logos/visual-inked-v.svg") center / contain no-repeat;
+}
+
+/* A soft band of light that crosses the card as it turns */
+.card3d-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 58%);
+  background-size: 320% 100%;
+  background-position: var(--shine, 50%) 0;
+}
+
+.card3d-back .card3d-sheen {
+  background-image: linear-gradient(110deg, rgba(0, 0, 0, 0) 42%, rgba(0, 0, 0, 0.035) 50%, rgba(0, 0, 0, 0) 58%);
+}
+
+/* Back: white, the person on the left, the five brands on the right */
+.card3d-back {
+  display: grid;
+  /* same proportions as the printed card: text from 7% in, the line at about 45%, brand names from 57% */
+  grid-template-columns: 34.6cqw 1px minmax(0, 1fr);
+  column-gap: 3.2cqw;
+  padding: 8.4cqw 3.6cqw 8cqw 7.1cqw;
+  background: #ffffff;
+  color: #0a0a0a;
+  text-align: left;
+  transform: rotateY(180deg);
+}
+
+.cb-person {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cb-name {
+  font-size: 4.2cqw;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+  white-space: nowrap; /* the two lines are set by hand, as on the card */
+}
+
+.cb-title {
+  margin-top: 1.5cqw;
+  font-size: 3.1cqw;
+  line-height: 1.2;
+}
+
+.cb-company {
+  font-size: 2.85cqw;
+  line-height: 1.25;
+}
+
+.cb-details {
+  margin-top: auto;
+  font-size: 2.85cqw;
+  line-height: 1.28;
+}
+
+.cb-site {
+  margin-top: 0.7cqw;
+  font-weight: 500;
+}
+
+.cb-rule {
+  background: #0a0a0a;
+}
+
+.cb-brands {
+  display: grid;
+  align-content: space-between;
+  min-width: 0;
+}
+
+.cb-brands li {
+  display: grid;
+  grid-template-columns: 6.6cqw minmax(0, 1fr);
+  column-gap: 2.2cqw;
+  align-items: center;
+}
+
+.cb-brands img {
+  width: 6.6cqw;
+  height: 5.6cqw;
+  object-fit: contain;
+}
+
+.cb-brands .cb-logo-ayah {
+  height: 4.7cqw;
+}
+
+.cb-bname {
+  font-size: 3.1cqw;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.cb-bdesc {
+  font-size: 2.75cqw;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.card-hint {
+  margin-top: 1.25rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.card-page .profile {
+  margin-top: 1.75rem;
+}
+
+.card-page .cta .button {
+  min-width: 9.5rem;
+}
+
+@media (max-width: 479px) {
+  .card-page .cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .card-page .cta .button {
+    min-width: 0;
+    padding-inline: 0.75rem;
+  }
+
+  .card-page .cta .button-primary {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The QR code people scan to open the card */
+.qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.qr img {
+  width: 11rem;
+  height: 11rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card3d-float {
+    animation: none;
+  }
+
+  .card3d-card {
+    transition: none;
+  }
+}
+
+/* A real <button> wearing the button look (the Share button) */
+button.button {
+  border: 0;
+  font-family: inherit;
+}
+
+/* Older phones that do not know the cqw unit (before 2022): size the card's lettering from the screen instead */
+@supports not (width: 1cqw) {
+  .card3d-stage,
+  .card3d-face {
+    border-radius: 5px;
+  }
+
+  .card3d-face {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 10px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .card3d-back {
+    grid-template-columns: 37% 1px minmax(0, 1fr);
+    column-gap: min(2.9vw, 15px);
+    padding: min(7.6vw, 40px) min(3.2vw, 17px) min(7.2vw, 38px) min(6.4vw, 34px);
+  }
+
+  .cb-name { font-size: min(3.8vw, 20px); }
+  .cb-title { margin-top: 4px; font-size: min(2.8vw, 15px); }
+  .cb-company,
+  .cb-details { font-size: min(2.6vw, 13.5px); }
+  .cb-brands li { grid-template-columns: min(6vw, 32px) minmax(0, 1fr); column-gap: min(2vw, 10px); }
+  .cb-brands img { width: min(6vw, 32px); height: min(5.1vw, 27px); }
+  .cb-brands .cb-logo-ayah { height: min(4.3vw, 23px); }
+  .cb-bname { font-size: min(2.8vw, 15px); }
+  .cb-bdesc { font-size: min(2.5vw, 13px); }
+}

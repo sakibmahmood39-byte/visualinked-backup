@@ -1,0 +1,639 @@
+/* ==================================================================
+   Founder page looks B and C (Sir, 5 Dec 2026: "too white", wants the
+   Linktree feel: a photo behind, coloured buttons, cover cards).
+   Look A is the plain page in styles.css and needs nothing from here.
+   Which look visitors get is set in build.py (the person's "themes").
+   ================================================================== */
+
+.lt-body {
+  background: var(--lt-bg);
+  color: var(--lt-text);
+  min-height: 100vh;
+}
+
+/* B: warm henna brown, her photo softly behind everything */
+.lt-b {
+  --lt-bg: #1d1210;
+  --lt-text: #fbf3ea;
+  --lt-soft: rgba(251, 243, 234, 0.74);
+  --lt-btn: #f6eadb;
+  --lt-btn-text: #2b1812;
+  --lt-btn-sub: #6b4a3c;
+  --lt-accent: #c4622f;
+  --lt-on-accent: #fffaf5;
+  --lt-well: #ffffff;
+  --lt-line: rgba(251, 243, 234, 0.22);
+  --lt-cover: #7c2f17;
+  --lt-cover-ink: #f3c9a4;
+}
+
+/* C: deep green and gold, big photo on top, tiles */
+.lt-c {
+  --lt-bg: #0e2621;
+  --lt-text: #f4efe2;
+  --lt-soft: rgba(244, 239, 226, 0.74);
+  --lt-btn: #173a33;
+  --lt-btn-text: #f4efe2;
+  --lt-btn-sub: rgba(244, 239, 226, 0.7);
+  --lt-accent: #c9a96e;
+  --lt-on-accent: #17231f;
+  --lt-well: #f4efe2;
+  --lt-line: rgba(201, 169, 110, 0.4);
+  --lt-cover: #173a33;
+  --lt-cover-ink: #c9a96e;
+}
+
+/* No photo behind B (Sir, 5 Dec 2026: it did not match the theme): a soft warm glow instead. */
+.lt-b::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 34rem;
+  z-index: -1;
+  background: radial-gradient(ellipse 50% 62% at 50% 8%, rgba(196, 98, 47, 0.4) 0%, rgba(196, 98, 47, 0.14) 50%, transparent 100%);
+}
+
+.lt-b {
+  position: relative;
+  isolation: isolate;
+}
+
+.lt {
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.lt a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---- top of the page */
+.lt-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.lt-top a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--lt-soft);
+  min-height: 44px;
+}
+
+.lt-top img {
+  width: 18px;
+  height: auto;
+  background: var(--lt-well);
+  border-radius: 6px;
+  padding: 3px;
+  box-sizing: content-box;
+}
+
+.lt-head {
+  text-align: center;
+}
+
+.lt-avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--lt-accent);
+  display: block;
+  margin: 0 auto 0.9rem;
+}
+
+.lt-name {
+  font-size: 1.625rem;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.lt-role {
+  margin: 0.3rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--lt-accent);
+}
+
+.lt-b .lt-role {
+  color: #f0b488;
+}
+
+.lt-bio {
+  margin: 0.75rem auto 0;
+  max-width: 30rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--lt-soft);
+}
+
+.lt .socials {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.lt .social {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: transparent;
+  border: 1.5px solid var(--lt-line);
+  color: var(--lt-text);
+}
+
+.lt .social:hover {
+  border-color: var(--lt-accent);
+  background: transparent;
+}
+
+.lt .social svg {
+  width: 21px;
+  height: 21px;
+}
+
+.lt-cta {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.lt-btn {
+  flex: 1 1 0;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0 1rem;
+}
+
+.lt-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.lt .lt-btn-solid {
+  background: var(--lt-accent);
+  color: var(--lt-on-accent);
+}
+
+.lt-btn-ghost {
+  border: 1.5px solid var(--lt-line);
+}
+
+/* ---- C only: photo on top and the tiles */
+.lt-hero {
+  position: relative;
+  margin: calc(var(--section-y-tight) * -1) calc(var(--gutter) * -1) 0;
+  margin-top: -1rem;
+  height: min(78vw, 25rem);
+  overflow: hidden;
+}
+
+.lt-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
+.lt-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 38, 33, 0) 35%, rgba(14, 38, 33, 0.7) 72%, #0e2621 100%);
+}
+
+.lt-c .lt-head {
+  position: relative;
+  margin-top: -4.25rem;
+  text-align: left;
+}
+
+.lt-c .lt-name {
+  font-size: 2rem;
+}
+
+.lt-c .lt-bio {
+  margin-inline: 0;
+}
+
+.lt-c .socials {
+  justify-content: flex-start;
+}
+
+.lt-c .lt-top {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  top: 0.5rem;
+  margin: 0;
+}
+
+.lt-c .lt-top a {
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+.lt-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.lt-tile {
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--lt-line);
+  background: var(--lt-btn);
+}
+
+.lt-tile .lt-cover {
+  aspect-ratio: 16 / 10;
+}
+
+.lt-tile-text {
+  display: block;
+  padding: 0.7rem 0.8rem 0.85rem;
+}
+
+.lt-tile-name {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lt-tile-line {
+  margin: 0.2rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--lt-btn-sub);
+}
+
+/* ---- sections */
+.lt-venture {
+  margin-top: 2.25rem;
+  scroll-margin-top: 1rem;
+}
+
+.lt-h {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.lt-line {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--lt-soft);
+  text-align: center;
+}
+
+.lt-c .lt-h,
+.lt-c .lt-line {
+  text-align: left;
+}
+
+.lt-c .lt-h {
+  color: var(--lt-accent);
+}
+
+.lt-list {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+/* the cover card (B): picture on top, the name of the account under it */
+.lt-feature {
+  display: block;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--lt-btn);
+  color: var(--lt-btn-text);
+  margin-top: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.lt .lt-feature {
+  color: var(--lt-btn-text);
+}
+
+.lt-cover {
+  aspect-ratio: 16 / 9;
+  background: var(--lt-cover);
+  color: var(--lt-cover-ink);
+  display: block;
+  overflow: hidden;
+}
+
+.lt-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lt-feature-text {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem 1rem;
+}
+
+.lt-feature-text > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lt-feature-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.lt-feature-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--lt-btn-sub);
+}
+
+.lt-feature-go {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lt-accent);
+  color: var(--lt-on-accent);
+}
+
+.lt-feature-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* the buttons */
+.lt-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.lt .lt-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 1rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  background: var(--lt-btn);
+  color: var(--lt-btn-text);
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+
+.lt-c .lt-link {
+  border-radius: 16px;
+  border: 1px solid var(--lt-line);
+}
+
+a.lt-link:hover {
+  transform: translateY(-1px);
+}
+
+a.lt-link:active {
+  transform: scale(0.99);
+}
+
+.lt-ico {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--lt-accent);
+  color: var(--lt-on-accent);
+}
+
+.lt-c .lt-ico {
+  border-radius: 12px;
+}
+
+.lt-ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lt-ico-logo {
+  background: var(--lt-well);
+  padding: 8px;
+}
+
+.lt-ico-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lt-link-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lt-link-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.lt-link-sub {
+  margin: 0.1rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--lt-btn-sub);
+  overflow-wrap: anywhere;
+}
+
+.lt-soon {
+  justify-content: center;
+  border: 1.5px dashed var(--lt-line);
+  background: transparent !important;
+  color: var(--lt-soft) !important;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding-inline: 1rem;
+}
+
+.lt-tag {
+  flex: none;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* the round Instagram / TikTok button beside a brand */
+.lt .lt-chip {
+  flex: none;
+  width: 60px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--lt-accent);
+  color: var(--lt-on-accent);
+}
+
+.lt-c .lt-chip {
+  border-radius: 16px;
+}
+
+.lt-chip svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---- foot */
+.lt-foot {
+  margin-top: 2.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--lt-soft);
+}
+
+.lt-foot p {
+  margin: 0.5rem 0 0;
+}
+
+/* the A / B / C switch (also used on the plain page) */
+.style-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+}
+
+.style-switch span {
+  margin-right: 0.25rem;
+  opacity: 0.75;
+}
+
+.style-switch a {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.style-switch a[aria-current="true"] {
+  opacity: 1;
+  background: currentColor;
+}
+
+.style-switch a[aria-current="true"] b {
+  color: var(--lt-bg, #ffffff);
+}
+
+.style-switch-wrap {
+  text-align: center;
+}
+
+@media (max-width: 359px) {
+  .lt-tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .lt .lt-chip {
+    width: 50px;
+  }
+
+  .lt-cta {
+    flex-direction: column;
+  }
+
+  .lt-btn {
+    flex: none;
+  }
+}
+
+@media (min-width: 720px) {
+  .lt-hero {
+    margin-inline: 0;
+    border-radius: 0 0 28px 28px;
+    height: 24rem;
+  }
+
+  .lt-c .lt-top {
+    left: 1rem;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .lt-hero {
+    height: 15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.lt-link {
+    transition: none;
+  }
+}
+
+.lt-link-title,
+.lt-link-sub,
+.lt-feature-title,
+.lt-feature-sub {
+  display: block;
+}
+
+.lt-hero .lt-top {
+  left: 1rem;
+}
+
+.lt-b .lt-head {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}

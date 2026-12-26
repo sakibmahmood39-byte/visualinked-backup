@@ -1,0 +1,35 @@
+/* ==================================================================
+   Only for a founder page changed in the admin (see admin/README.md).
+   The designed pages never load this file. No new colours, fonts or
+   layout: it only makes uploaded pictures fit the places the designed
+   pictures sit in, and lets look B's soft glow follow a chosen colour.
+   ================================================================== */
+
+/* an uploaded profile picture can be any shape: show it as the same square */
+.vi-up {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+/* an uploaded cover picture fills the cover card the way the line drawings do */
+.lt-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* look B: the glow at the top takes the chosen accent colour */
+.lt-b.lt-glow::before {
+  background: radial-gradient(ellipse 50% 62% at 50% 8%, var(--lt-glow) 0%, var(--lt-glow-2) 50%, transparent 100%);
+}
+
+/* look B on a light background: no dark shadow behind the name */
+.lt-b.lt-light .lt-head {
+  text-shadow: none;
+}
+
+/* look C: the fade under the big photo ends in the chosen background colour */
+.lt-fade .lt-hero::after {
+  background: linear-gradient(180deg, var(--lt-fade-0) 35%, var(--lt-fade-1) 72%, var(--lt-bg) 100%);
+}
